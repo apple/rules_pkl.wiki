@@ -13,9 +13,9 @@
 
 ## Release
 
-* Create a tag on current `main`: `git tag -a x.y.z -m "Release version x.y.z"`
-* Push to upstream (`git push upstream refs/tags/x.y.z`)
-* Create a https://github.com/apple/rules_pkl/releases/new[draft release on github]
+* Create a tag on current `main`: `git tag -a vX.Y.Z -m "Release version vX.Y.Z"`
+* Push to upstream (`git push upstream refs/tags/X.Y.Z`)
+* Create a [draft release on github](https://github.com/apple/rules_pkl/releases/new)
 * Copy and paste the following text and edit the release version
 
 ````markdown
@@ -53,3 +53,4 @@ For further information on the rules provided, check out the [`rules_pkl` docume
 
 [`rules_pkl` documentation]: https://github.com/apple/rules_pkl/blob/main/docs/rules_pkl_docs.md
 ````
+* Make sure that all PRs by people who are not on the team are mentioned.
