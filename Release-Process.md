@@ -1,0 +1,55 @@
+## Prerequisites
+
+* CI main builds are green
+* Update `pkl/private/constants.bzl` with the new pkl version and the new SHAs
+* Update `pkl/repositories.bzl` with the new default pkl version
+* Update `MODULE.bazel` with the new pkl version(s)
+* You can run `bazel run @rules_pkl_deps//:outdated` to check for outdate versions
+* Run `bazel run @unpinned_rules_pkl_deps//:pin` to update the maven lock file
+* Create a PR targeting `main` with the message `Add Pkl X.Y.Z and make it the default version` and merge
+* Bump rules_pkl version in `Module.bazel` and `README.md`
+* Create a PR targeting `main` with the message `Update version to X.Y.Z` and merge
+* Wait for the `main` build to be green
+
+## Release
+
+* Create a tag on current `main`: `git tag -a x.y.z -m "Release version x.y.z"`
+* Push to upstream (`git push upstream refs/tags/x.y.z`)
+* Create a https://github.com/apple/rules_pkl/releases/new[draft release on github]
+* Copy and paste the following text and edit the release version
+
+````markdown
+## Pkl Rules
+
+[Pkl] is an embeddable configuration language with rich support for data templating and
+validation. It can be used from the command line, integrated in a build pipeline, or embedded in a
+program. Pkl scales from small to large, simple to complex, ad-hoc to repetitive configuration
+tasks.
+
+For further information about Pkl, check out the [official Pkl documentation].
+
+[official Pkl documentation]: https://pkl-lang.org/main/current/index.html
+[pkl]: https://pkl-lang.org
+
+
+## Quick Start
+
+### Setup
+
+To use `rules_pkl`, enable `bzlmod` within your project, and then add the following to your `MODULE.bazel`:
+
+```starlark
+# Please check the releases page on GitHub for the latest released version
+bazel_dep(name = "rules_pkl", version = "X.Y.Z")
+```
+
+## Examples
+
+See the `examples/` directory for complete examples of how to use `rules_pkl`.
+
+## Ruleset Docs
+
+For further information on the rules provided, check out the [`rules_pkl` documentation].
+
+[`rules_pkl` documentation]: https://github.com/apple/rules_pkl/blob/main/docs/rules_pkl_docs.md
+````
