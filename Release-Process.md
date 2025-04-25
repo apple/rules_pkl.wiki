@@ -57,3 +57,17 @@ For further information on the rules provided, check out the [`rules_pkl` docume
 * Make sure that all PRs by people who are not on the team are mentioned.
 * Bazel uses integrity hashes to ensure that the dependency requested is the dependency you get, but GitHub occasionally changes how auto-generated source archives are created. To avoid this, we create and upload our own source archive as an asset on the release. To do this run `./scripts/push-release-artifacts X.Y.Z` (notice there's no `v` before the tag). You will need gh installed locally for this to work
 * In the GitHub UI, mark the release as the latest release
+
+## Release to Bazel Central Registry (BCR)
+
+* Make sure you have the [bcr repo](https://github.com/bazelbuild/bazel-central-registry) up to date locally
+* In the rules_pkl repo run `./scripts/prep-bcr-pr.sh <path_to_bcr_repo> <version>` where `<version>` is the version being released
+* In the bcr repo run
+```bash
+git checkout -b release-rules-pkl
+git add modules/rules_pkl
+git commit -am "Release rules_pkl <version>"
+```
+* Push this branch to your fork
+* Create a PR in the bcr repo with the title `"rules_pkl@<version>"`
+* Wait for it to be merged
