@@ -13,6 +13,7 @@
 
 ## Release
 
+* Create and merge a PR to update the version number in `MODULE.bazel` and `README.md`
 * Create a tag on current `main`: `git tag -a vX.Y.Z -m "Release version vX.Y.Z"`
 * Push to upstream (`git push upstream refs/tags/X.Y.Z`)
 * Create a [draft release on github](https://github.com/apple/rules_pkl/releases/new)
