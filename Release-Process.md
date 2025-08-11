@@ -5,9 +5,9 @@
 * Update `pkl/repositories.bzl` with the new default pkl version
 * Update `MODULE.bazel` with the new pkl version(s)
 * You can run `bazel run @rules_pkl_deps//:outdated` to check for outdate versions
-* Run `bazel run @unpinned_rules_pkl_deps//:pin` to update the maven lock file
+* Run `bazel run @unpinned_rules_pkl_deps//:pin` and `bazel run @unpinned_custom_pkl_java_library_maven_deps//:pin` to update the maven lock file
 * Create a PR targeting `main` with the message `Add Pkl X.Y.Z and make it the default version` and merge
-* Bump rules_pkl version in `Module.bazel` and `README.md`
+* Bump rules_pkl version in `MODULE.bazel` and `README.md`
 * Create a PR targeting `main` with the message `Update version to X.Y.Z` and merge
 * Wait for the `main` build to be green
 
@@ -56,13 +56,13 @@ For further information on the rules provided, check out the [`rules_pkl` docume
 [`rules_pkl` documentation]: https://github.com/apple/rules_pkl/blob/main/docs/rules_pkl_docs.md
 ````
 * Make sure that all PRs by people who are not on the team are mentioned.
-* Bazel uses integrity hashes to ensure that the dependency requested is the dependency you get, but GitHub occasionally changes how auto-generated source archives are created. To avoid this, we create and upload our own source archive as an asset on the release. To do this run `./scripts/push-release-artifacts X.Y.Z` (notice there's no `v` before the tag). You will need gh installed locally for this to work
+* Bazel uses integrity hashes to ensure that the dependency requested is the dependency you get, but GitHub occasionally changes how auto-generated source archives are created. To avoid this, we create and upload our own source archive as an asset on the release. To do this run `./scripts/push-release-artifacts X.Y.Z` (notice there's no `v` before the tag). You will need [gh](https://cli.github.com/) installed locally for this to work
 * In the GitHub UI, mark the release as the latest release
 
 ## Release to Bazel Central Registry (BCR)
 
 * Make sure you have the [bcr repo](https://github.com/bazelbuild/bazel-central-registry) up to date locally
-* In the rules_pkl repo run `./scripts/prep-bcr-pr.sh <path_to_bcr_repo> <version>` where `<version>` is the version being released
+* In the rules_pkl repo run `./scripts/prep-bcr-pr.sh <path_to_bcr_repo> <version>` where `<version>` is the version being released, without the `v` prefix.
 * In the bcr repo run
 ```bash
 git checkout -b release-rules-pkl
