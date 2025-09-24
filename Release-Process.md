@@ -8,7 +8,7 @@
 * Run `bazel run @unpinned_rules_pkl_deps//:pin` and `bazel run @unpinned_custom_pkl_java_library_maven_deps//:pin` to update the maven lock file
 * Create a PR targeting `main` with the message `Add Pkl X.Y.Z and make it the default version` and merge
 * Bump rules_pkl version in `MODULE.bazel` and `README.md`
-* Create a PR targeting `main` with the message `Update version to X.Y.Z` and merge
+* Create a PR targeting `main` with the message `Bump module to X.Y.Z` and merge
 * Wait for the `main` build to be green
 
 ## Release
