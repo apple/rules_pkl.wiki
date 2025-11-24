@@ -56,7 +56,7 @@ For further information on the rules provided, check out the [`rules_pkl` docume
 [`rules_pkl` documentation]: https://github.com/apple/rules_pkl/blob/main/docs/rules_pkl_docs.md
 ````
 * Make sure that all PRs by people who are not on the team are mentioned.
-* Bazel uses integrity hashes to ensure that the dependency requested is the dependency you get, but GitHub occasionally changes how auto-generated source archives are created. To avoid this, we create and upload our own source archive as an asset on the release. To do this run `./scripts/push-release-artifacts X.Y.Z` (notice there's no `v` before the tag). You will need [gh](https://cli.github.com/) installed locally for this to work
+* Bazel uses integrity hashes to ensure that the dependency requested is the dependency you get, but GitHub occasionally changes how auto-generated source archives are created. To avoid this, we create and upload our own source archive as an asset on the release. To do this run `./scripts/push-release-artifacts.sh X.Y.Z` (notice there's no `v` before the tag). You will need [gh](https://cli.github.com/) installed locally for this to work
 * In the GitHub UI, mark the release as the latest release
 
 ## Release to Bazel Central Registry (BCR)
